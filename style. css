@@ -1,0 +1,353 @@
+
+/* WISEBIZ UGANDA - MAIN STYLES */
+
+:root {
+    --primary: #153E75;
+    --blue: #2563EB;
+    --light-blue: #DBEAFE;
+    --background: #F5F8FC;
+    --white: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--blue));
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+    padding: 35px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 15px 45px #0002;
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0 28px;
+}
+
+.login-card h2 {
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 16px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--blue);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 7px;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: var(--primary);
+}
+
+.login-note {
+    text-align: center;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.app {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    background: var(--primary);
+    color: white;
+    padding: 25px 15px;
+}
+
+.sidebar .logo {
+    color: white;
+    padding: 0 12px;
+}
+
+.sidebar small {
+    display: block;
+    color: var(--light-blue);
+    padding: 8px 12px 30px;
+}
+
+.nav-link {
+    display: block;
+    color: var(--light-blue);
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 7px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--blue);
+    color: white;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+    left: 15px;
+    right: 15px;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.user {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.welcome {
+    background: linear-gradient(110deg, var(--primary), var(--blue));
+    color: white;
+    padding: 27px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    color: var(--light-blue);
+    margin-top: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.stat-card h3 {
+    font-size: 21px;
+    color: var(--primary);
+}
+
+.stat-card span {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+}
+
+.panel h3 {
+    margin-bottom: 18px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.action {
+    background: var(--background);
+    padding: 17px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.action:hover {
+    background: var(--light-blue);
+}
+
+.action strong {
+    color: var(--primary);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.action small {
+    color: var(--muted);
+}
+
+.activity {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.form-panel {
+    max-width: 600px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.message {
+    color: #15803D;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.mobile-menu {
+    display: none;
+    background: var(--blue);
+    color: white;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+}
+
+@media(max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        display: none;
+        z-index: 10;
+        width: 245px;
+    }
+
+    .sidebar.open {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card h3 {
+        font-size: 16px;
+    }
+
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+}
