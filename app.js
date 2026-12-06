@@ -1,151 +1,495 @@
-let txs = JSON.parse(localStorage.getItem('wisebiz_txs') || '[]');
-function getUsers(){ return JSON.parse(localStorage.getItem('wisebiz_users') || '[]'); }
-function fmt(n){ return 'UGX ' + Number(n).toLocaleString(); }
-let ADMIN_PIN = localStorage.getItem('wisebiz_admin_pin') || '1234';
 
-function showPage(p){
-  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  if(p!=='login' && p!=='settings') render();
-  if(p==='settings') renderUserList();
-  window.scrollTo(0,0);
-}
-function createAcc(){
-  let u=document.getElementById('user').value.trim(), p=document.getElementById('pass').value.trim();
-  if(!u||!p) return document.getElementById('msg').innerText='Enter username and password';
-  let users=getUsers();
-  if(users.find(x=>x.u===u)) return document.getElementById('msg').innerText='Username exists, try Login';
-  users.push({u,p}); localStorage.setItem('wisebiz_users', JSON.stringify(users));
-  document.getElementById('msg').innerText='Account created! Now click Login ✅';
-}
-function login(){
-  let u=document.getElementById('user').value.trim(), p=document.getElementById('pass').value.trim();
-  if(getUsers().find(x=>x.u===u && x.p===p)){
-    localStorage.setItem('wisebiz_current', u);
-    document.getElementById('welcome').innerText = u + ' Business';
-    showPage('home');
-  } else document.getElementById('msg').innerText='Wrong login. Create an Account first.';
-}
-function logout(){ localStorage.removeItem('wisebiz_current'); showPage('login'); }
-function forgot(){ alert('For prototype: Create a new account with new password'); }
+"use strict";
 
-// BACKGROUND
-function changeBg(event){
-  let file=event.target.files[0]; if(!file) return;
-  let r=new FileReader();
-  r.onload=function(e){ localStorage.setItem('wisebiz_bg', e.target.result); applyBg(); alert('Background picture saved! ✅'); };
-  r.readAsDataURL(file);
-}
-function resetBg(){
-  localStorage.removeItem('wisebiz_bg');
-  document.getElementById('page-login').style.backgroundImage=''; applyBg(); alert('Background reset');
+/* =================================
+   WISEBIZ UGANDA
+   BUSINESS MANAGEMENT APPLICATION
+================================= */
+
+// Local storage
+const STORAGE_KEY = "wisebiz_uganda_data_v1";
+
+let businessData = {
+    sales: [],
+    expenses: [],
+    inventory: []
+};
+
+// Load saved business records
+function loadData() {
+    try {
+        const savedData = localStorage.getItem(STORAGE_KEY);
+
+        if (savedData) {
+            const parsed = JSON.parse(savedData);
+
+            businessData = {
+                sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+                expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+                inventory: Array.isArray(parsed.inventory) ? parsed.inventory : []
+            };
+        }
+    } catch (error) {
+        console.error("Could not load business data:", error);
+    }
 }
 
-// ADMIN ONLY LOGO
-function unlockAdmin(){
-  let pin=document.getElementById('adminPin').value;
-  if(pin===ADMIN_PIN){
-    document.getElementById('adminLogoArea').style.display='block';
-    document.getElementById('adminMsg').innerText='Admin unlocked ✅ Now you can change logo';
-    let logo=localStorage.getItem('wisebiz_logo');
-    if(logo) document.getElementById('logoPreview').src=logo;
-  } else document.getElementById('adminMsg').innerText='Wrong PIN. Default is 1234';
-}
-function changeLogoAdmin(event){
-  let file=event.target.files[0]; if(!file) return;
-  let r=new FileReader();
-  r.onload=function(e){
-    localStorage.setItem('wisebiz_logo', e.target.result);
-    document.getElementById('logoPreview').src=e.target.result;
-    applyBg(); alert('Logo updated by Admin! ✅ Go to Login to see it.');
-  };
-  r.readAsDataURL(file);
-}
-function removeLogo(){
-  localStorage.removeItem('wisebiz_logo');
-  document.getElementById('logoPreview').src='';
-  document.getElementById('logoImg').style.display='none';
-  applyBg(); alert('Logo removed, back to WISEBIZ text');
-}
-function changePinFromInput(){
-  let np=document.getElementById('newPin').value.trim();
-  if(!np) return alert('Enter new PIN');
-  localStorage.setItem('wisebiz_admin_pin', np); ADMIN_PIN=np;
-  alert('Admin PIN changed to '+np+' ✅ Remember it!');
+// Save business records
+function saveData() {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(businessData)
+        );
+    } catch (error) {
+        alert("Unable to save data on this device.");
+        console.error(error);
+    }
 }
 
-// BRANDING + USERS
-function applyBg(){
-  let bg=localStorage.getItem('wisebiz_bg');
-  let logo=localStorage.getItem('wisebiz_logo');
-  let biz=localStorage.getItem('wisebiz_bizName')||'WISEBIZ Uganda';
-  let slogan=localStorage.getItem('wisebiz_slogan')||'Smart Business, A Better Tomorrow.';
-  let loginPage=document.getElementById('page-login');
-  if(bg) loginPage.style.backgroundImage=`url(${bg})`;
-  if(logo){ let img=document.getElementById('logoImg'); img.src=logo; img.style.display='block'; }
-  document.getElementById('leftBadge').innerText=biz;
-  document.getElementById('leftTitle').innerHTML=biz+'<br>Plan • Track • Grow';
-  document.getElementById('leftSlogan').innerText=slogan+' Together for a Smarter Business Community';
-  document.getElementById('logoText').innerHTML=biz.split(' ')[0]+'<span>📈</span><small>UGANDA</small>';
-  if(document.getElementById('editBizName')) document.getElementById('editBizName').value=biz;
-  if(document.getElementById('editSlogan')) document.getElementById('editSlogan').value=slogan;
-  renderUserList();
+// Format Ugandan currency
+function formatCurrency(amount) {
+    return "UGX " + Number(amount || 0).toLocaleString("en-UG");
 }
-function saveSettings(){
-  localStorage.setItem('wisebiz_bizName', document.getElementById('editBizName').value);
-  localStorage.setItem('wisebiz_slogan', document.getElementById('editSlogan').value);
-  localStorage.setItem('wisebiz_color', document.getElementById('editColor').value);
-  applyBg(); alert('Branding saved! ✅ Go to Login to see it.');
-}
-function renderUserList(){
-  let el=document.getElementById('userList'); if(!el) return;
-  let users=getUsers();
-  el.innerHTML=users.length?users.map((u,i)=>`<div class="row"><span>👤 ${u.u} — 🔒 ${u.p}</span><button style="width:auto;padding:6px 10px;background:#e11" onclick="deleteUser(${i})">Delete</button></div>`).join(''):'<small>No users yet</small>';
-}
-function addUserFromSettings(){
-  let u=document.getElementById('newUser').value.trim(), p=document.getElementById('newPass').value.trim();
-  if(!u||!p) return alert('Enter username and password');
-  let users=getUsers(); let ex=users.find(x=>x.u===u);
-  if(ex) ex.p=p; else users.push({u,p});
-  localStorage.setItem('wisebiz_users', JSON.stringify(users));
-  renderUserList(); alert('User saved! ✅');
-}
-function deleteUser(i){ let users=getUsers(); users.splice(i,1); localStorage.setItem('wisebiz_users', JSON.stringify(users)); renderUserList(); }
 
-// TRANSACTIONS + CHARTS
-function addTx(){
-  let type=document.getElementById('type').value, desc=document.getElementById('desc').value||'Transaction', amt=parseInt(document.getElementById('amt').value||0);
-  if(!amt) return alert('Enter amount');
-  txs.push({type,desc,amt}); localStorage.setItem('wisebiz_txs', JSON.stringify(txs));
-  document.getElementById('msg2').innerText='Saved! ✅'; document.getElementById('desc').value=''; document.getElementById('amt').value=''; render();
+// Get today's date
+function getToday() {
+    return new Date().toLocaleDateString("en-UG");
 }
-function quickAdd(t){ document.getElementById('type').value=t; window.scrollTo(0,400); }
-let c1,c2;
-function render(){
-  let inc=txs.filter(t=>t.type==='income').reduce((a,b)=>a+b.amt,0);
-  let exp=txs.filter(t=>t.type==='expense').reduce((a,b)=>a+b.amt,0);
-  let bal=inc-exp+500000;
-  document.getElementById('totalBal').innerText=fmt(bal);
-  document.getElementById('totalBal2').innerText=fmt(bal);
-  document.getElementById('inflow').innerText=fmt(inc);
-  document.getElementById('outflow').innerText=fmt(exp);
-  document.getElementById('repIn').innerText=fmt(inc);
-  document.getElementById('repOut').innerText=fmt(exp);
-  document.getElementById('repProfit').innerText=fmt(inc-exp);
-  document.getElementById('acc1').innerText=fmt(Math.round(bal*0.6));
-  document.getElementById('acc2').innerText=fmt(Math.round(bal*0.25));
-  document.getElementById('acc3').innerText=fmt(Math.round(bal*0.15));
-  document.getElementById('sProj').innerText=10+inc.length;
-  document.getElementById('sClients').innerText=18+Math.floor(inc.length/2);
-  document.getElementById('sInv').innerText=fmt(Math.round(inc*0.3));
-  document.getElementById('txList').innerHTML=txs.length?txs.slice().reverse().map(t=>`<div class="row"><span>${t.type==='income'?'💰':'💸'} ${t.desc}</span><b class="${t.type==='income'?'green':'red'}">${t.type==='income'?'+':'-'} ${fmt(t.amt)}</b></div>`).join(''):'<small>No transactions yet</small>';
-  document.getElementById('salesBody').innerHTML=txs.length?txs.slice().reverse().map(t=>`<div class="row"><span>${t.desc}</span><b>${fmt(t.amt)}</b></div>`).join(''):'<small>No sales yet</small>';
-  document.getElementById('feed').innerHTML=txs.length?txs.slice().reverse().slice(0,4).map(t=>`<div class="row"><span>${t.desc}</span><small>${t.type} • ${fmt(t.amt)}</small></div>`).join(''):'<small>No activity yet</small>';
-  document.getElementById('insightText').innerText = inc>exp ? `Good! You made ${fmt(inc-exp)} profit. Keep growing.` : `You spent more than you earned. Try to reduce expenses.`;
-  if(c1) c1.destroy(); if(c2) c2.destroy();
-  c1=new Chart(document.getElementById('cashChart'),{type:'bar',data:{labels:['Income',[STRIPPED]
-  c2=new Chart(document.getElementById('revChart'),{type:'bar',data:{labels:['Mon',[STRIPPED]
+
+
+/* =================================
+   LOGIN AND LOGOUT
+================================= */
+
+const loginForm = document.getElementById("loginForm");
+const loginPage = document.getElementById("loginPage");
+const appPage = document.getElementById("appPage");
+const loginMessage = document.getElementById("loginMessage");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!username || !password) {
+            loginMessage.textContent = "Please enter your username and password.";
+            return;
+        }
+
+        // Prototype demonstration only.
+        // This does NOT provide secure authentication.
+        sessionStorage.setItem("wisebiz_logged_in", "true");
+        sessionStorage.setItem("wisebiz_username", username);
+
+        showApplication();
+    });
 }
-applyBg();
-let cur=localStorage.getItem('wisebiz_current');
-if(cur) document.getElementById('welcome').innerText=cur+' Business';
+
+function showApplication() {
+    if (loginPage) loginPage.classList.add("hidden");
+    if (appPage) appPage.classList.remove("hidden");
+
+    const username = sessionStorage.getItem("wisebiz_username");
+
+    const userDisplay = document.getElementById("loggedInUser");
+
+    if (userDisplay) {
+        userDisplay.textContent = username || "Business Owner";
+    }
+
+    updateDashboard();
+    displaySales();
+    displayExpenses();
+    displayInventory();
+}
+
+function logout() {
+    sessionStorage.removeItem("wisebiz_logged_in");
+    sessionStorage.removeItem("wisebiz_username");
+
+    if (appPage) appPage.classList.add("hidden");
+    if (loginPage) loginPage.classList.remove("hidden");
+
+    if (loginForm) loginForm.reset();
+    if (loginMessage) loginMessage.textContent = "";
+}
+
+const logoutButton = document.getElementById("logoutButton");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", logout);
+}
+
+// Restore login during the current browser session
+if (sessionStorage.getItem("wisebiz_logged_in") === "true") {
+    showApplication();
+}
+
+
+/* =================================
+   LOGIN BACKGROUND IMAGE
+================================= */
+
+const backgroundImageInput = document.getElementById("backgroundImage");
+
+if (backgroundImageInput) {
+    backgroundImageInput.addEventListener("change", function(event) {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image.");
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert("Please select an image smaller than 2 MB.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            loginPage.style.backgroundImage =
+                "url('" + reader.result + "')";
+        };
+
+        reader.readAsDataURL(file);
+    });
+}
+
+
+/* =================================
+   NAVIGATION
+================================= */
+
+const navigationButtons = document.querySelectorAll(".nav-link");
+
+navigationButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        const pageName = button.dataset.page;
+
+        document.querySelectorAll(".content-section").forEach(function(section) {
+            section.classList.remove("active");
+        });
+
+        navigationButtons.forEach(function(navButton) {
+            navButton.classList.remove("active");
+        });
+
+        const selectedPage = document.getElementById(pageName);
+
+        if (selectedPage) {
+            selectedPage.classList.add("active");
+            button.classList.add("active");
+
+            const pageTitle = document.getElementById("pageTitle");
+
+            if (pageTitle) {
+                pageTitle.textContent =
+                    button.textContent.trim();
+            }
+        }
+    });
+});
+
+
+/* =================================
+   INVENTORY MANAGEMENT
+================================= */
+
+const inventoryForm = document.getElementById("inventoryForm");
+
+if (inventoryForm) {
+    inventoryForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("productName").value.trim();
+        const quantity = Number(document.getElementById("productQuantity").value);
+        const cost = Number(document.getElementById("productCost").value);
+        const price = Number(document.getElementById("productPrice").value);
+
+        if (!name || quantity < 0 || cost < 0 || price < 0) {
+            alert("Please enter valid product details.");
+            return;
+        }
+
+        if (!Number.isInteger(quantity)) {
+            alert("Stock quantity must be a whole number.");
+            return;
+        }
+
+        const existingProduct = businessData.inventory.find(function(product) {
+            return product.name.toLowerCase() === name.toLowerCase();
+        });
+
+        if (existingProduct) {
+            existingProduct.quantity += quantity;
+            existingProduct.cost = cost;
+            existingProduct.price = price;
+        } else {
+            businessData.inventory.push({
+                id: Date.now(),
+                name: name,
+                quantity: quantity,
+                cost: cost,
+                price: price
+            });
+        }
+
+        saveData();
+        displayInventory();
+        updateDashboard();
+
+        inventoryForm.reset();
+
+        alert("Product successfully added to inventory.");
+    });
+}
+
+function displayInventory() {
+    const table = document.getElementById("inventoryTable");
+
+    if (!table) return;
+
+    table.innerHTML = "";
+
+    businessData.inventory.forEach(function(product) {
+        const row = document.createElement("tr");
+
+        const values = [
+            product.name,
+            product.quantity,
+            formatCurrency(product.cost),
+            formatCurrency(product.price)
+        ];
+
+        values.forEach(function(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+}
+
+
+/* =================================
+   SALES MANAGEMENT
+================================= */
+
+const salesForm = document.getElementById("salesForm");
+
+if (salesForm) {
+    salesForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("saleProduct").value.trim();
+        const quantity = Number(document.getElementById("saleQuantity").value);
+        const amount = Number(document.getElementById("saleAmount").value);
+
+        if (!name || !Number.isInteger(quantity) || quantity <= 0 || !Number.isFinite(amount) || amount <= 0) {
+            alert("Please enter valid sales information.");
+            return;
+        }
+
+        const product = businessData.inventory.find(function(item) {
+            return item.name.toLowerCase() === name.toLowerCase();
+        });
+
+        if (!product) {
+            alert("This product is not in inventory. Add it first.");
+            return;
+        }
+
+        if (product.quantity < quantity) {
+            alert("Not enough stock available. Current stock: " + product.quantity);
+            return;
+        }
+
+        const unitSellingPrice = amount / quantity;
+
+        if (unitSellingPrice < product.cost) {
+            alert("The sale price is below the recorded product cost. Check the amount.");
+            return;
+        }
+
+        // Reduce inventory
+        product.quantity -= quantity;
+
+        // Save sale
+        businessData.sales.push({
+            id: Date.now(),
+            product: name,
+            quantity: quantity,
+            amount: amount,
+            costOfGoods: product.cost * quantity,
+            date: getToday()
+        });
+
+        saveData();
+
+        displaySales();
+        displayInventory();
+        updateDashboard();
+
+        salesForm.reset();
+
+        alert("Sale successfully recorded.");
+    });
+}
+
+function displaySales() {
+    const table = document.getElementById("salesTable");
+
+    if (!table) return;
+
+    table.innerHTML = "";
+
+    businessData.sales.forEach(function(sale) {
+        const row = document.createElement("tr");
+
+        const values = [
+            sale.product,
+            sale.quantity,
+            formatCurrency(sale.amount),
+            sale.date
+        ];
+
+        values.forEach(function(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+}
+
+
+/* =================================
+   EXPENSE MANAGEMENT
+================================= */
+
+const expenseForm = document.getElementById("expenseForm");
+
+if (expenseForm) {
+    expenseForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("expenseName").value.trim();
+        const amount = Number(document.getElementById("expenseAmount").value);
+
+        if (!name || !Number.isFinite(amount) || amount <= 0) {
+            alert("Please enter valid expense information.");
+            return;
+        }
+
+        businessData.expenses.push({
+            id: Date.now(),
+            name: name,
+            amount: amount,
+            date: getToday()
+        });
+
+        saveData();
+        displayExpenses();
+        updateDashboard();
+
+        expenseForm.reset();
+
+        alert("Expense successfully recorded.");
+    });
+}
+
+function displayExpenses() {
+    const table = document.getElementById("expensesTable");
+
+    if (!table) return;
+
+    table.innerHTML = "";
+
+    businessData.expenses.forEach(function(expense) {
+        const row = document.createElement("tr");
+
+        const values = [
+            expense.name,
+            formatCurrency(expense.amount),
+            expense.date
+        ];
+
+        values.forEach(function(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+}
+
+
+/* =================================
+   DASHBOARD AND REPORTS
+================================= */
+
+function updateDashboard() {
+
+    const totalSales = businessData.sales.reduce(function(total, sale) {
+        return total + sale.amount;
+    }, 0);
+
+    const totalExpenses = businessData.expenses.reduce(function(total, expense) {
+        return total + expense.amount;
+    }, 0);
+
+    const costOfGoods = businessData.sales.reduce(function(total, sale) {
+        return total + sale.costOfGoods;
+    }, 0);
+
+    const estimatedProfit = totalSales - costOfGoods - totalExpenses;
+
+    const totalProducts = businessData.inventory.length;
+
+    const salesDisplay = document.getElementById("totalSales");
+    const expensesDisplay = document.getElementById("totalExpenses");
+    const profitDisplay = document.getElementById("estimatedProfit");
+    const productsDisplay = document.getElementById("totalProducts");
+
+    if (salesDisplay) salesDisplay.textContent = formatCurrency(totalSales);
+
+    if (expensesDisplay) expensesDisplay.textContent = formatCurrency(totalExpenses);
+
+    if (profitDisplay) profitDisplay.textContent = formatCurrency(estimatedProfit);
+
+    if (productsDisplay) productsDisplay.textContent = totalProducts;
+
+    const reportSales = document.getElementById("reportSales");
+    const reportExpenses = document.getElementById("reportExpenses");
+    const reportProfit = document.getElementById("reportProfit");
+
+    if (reportSales) reportSales.textContent = formatCurrency(totalSales);
+
+    if (reportExpenses) reportExpenses.textContent = formatCurrency(totalExpenses);
+
+    if (reportProfit) reportProfit.textContent = formatCurrency(estimatedProfit);
+}
+
+
+/* =================================
+   INITIALIZE APPLICATION
+================================= */
+
+loadData();
+
+displaySales();
+displayExpenses();
+displayInventory();
+updateDashboard();
+
+console.log("WISEBIZ Uganda application initialized successfully.");
