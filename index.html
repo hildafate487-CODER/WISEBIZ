@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WISEBIZ Uganda</title>
+
+<style>
+:root {
+    --navy: #153E75;
+    --blue: #2563EB;
+    --light: #EFF6FF;
+    --white: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #F5F8FC;
+    color: var(--text);
+}
+
+/* LOGIN SCREEN */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #153E75, #2563EB);
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 410px;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px #0002;
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.login-card h2 {
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: var(--blue);
+}
+
+.primary-btn {
+    width: 100%;
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 7px;
+    margin-top: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: var(--navy);
+}
+
+.login-note {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* MAIN APPLICATION */
+
+.app {
+    display: none;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: var(--navy);
+    color: white;
+    position: fixed;
+    height: 100vh;
+    padding: 25px 15px;
+}
+
+.sidebar .logo {
+    color: white;
+    padding: 0 12px;
+}
+
+.sidebar small {
+    display: block;
+    color: #BFDBFE;
+    padding: 0 12px;
+    margin-bottom: 35px;
+}
+
+.nav-link {
+    display: block;
+    color: #DBEAFE;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 7px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #2563EB;
+    color: white;
+}
+
+.logout {
+    position: absolute;
+    bottom: 25px;
+    left: 15px;
+    right: 15px;
+    background: #FFFFFF18;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.user {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.welcome {
+    background: linear-gradient(110deg, #153E75, #2563EB);
+    color: white;
+    padding: 27px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #DBEAFE;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .panel {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.stat-card h3 {
+    font-size: 21px;
+    color: var(--navy);
+}
+
+.stat-card span {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+}
+
+.panel h3 {
+    margin-bottom: 18px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.action {
+    background: var(--light);
+    padding: 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid #DBEAFE;
+}
+
+.action:hover {
+    background: #DBEAFE;
+}
+
+.action strong {
+    color: var(--navy);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.action small {
+    color: var(--muted);
+}
+
+.activity {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.form-panel {
+    max-width: 600px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.form-panel h3 {
+    margin-bottom: 18px;
+}
+
+.form-panel .primary-btn {
+    max-width: 200px;
+}
+
+.message {
+    color: #15803D;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.mobile-menu {
+    display: none;
+    background: var(--blue);
+    color: white;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+}
+
+@media(max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        display: none;
+        z-index: 10;
+        width: 245px;
+    }
+
+    .sidebar.open {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar h2 {
+        font-size: 18px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card h3 {
+        font-size: 16px;
+    }
+
+    .welcome {
+        padding: 20px;
+    }
+
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<section class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <div class="logo">WISEBIZ Uganda</div>
+        <div class="tagline">Empowering Women. Simplifying Business.</div>
+
+        <h2>Welcome Back!</h2>
+        <p>Sign in to manage your business.</p>
+
+        <form id="loginForm">
+            <label>Username</label>
+            <input type="text" id="username"
+                   placeholder="Enter your username" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter your password" required>
+
+            <button class="primary-btn" type="submit">
+                Sign In
+            </button>
+        </form>
+
+        <div class="login-note">
+            WISEBIZ Uganda | Business Management Platform
+            <br><br>
+            Prototype demonstration login
+        </div>
+    </div>
+</section>
+
+<!-- APPLICATION -->
+
+<div class="app" id="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">WISEBIZ</div>
+        <small>UGANDA BUSINESS ASSISTANT</small>
+
+        <a class="nav-link active" onclick="showPage('dashboard',this)">▦ Dashboard</a>
+        <a class="nav-link" onclick="showPage('sales',this)">🛒 Sales</a>
+        <a class="nav-link" onclick="showPage('expenses',this)">💰 Expenses</a>
+        <a class="nav-link" onclick="showPage('inventory',this)">📦 Inventory</a>
+        <a class="nav-link" onclick="showPage('reports',this)">📊 Reports</a>
+        <a class="nav-link" onclick="showPage('learning',this)">📚 Business Tips</a>
+
+        <a class="nav-link logout" onclick="logout()">↪ Sign Out</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div style="display:flex;align-items:center;gap:12px">
+                <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="user">
+                👤 <span id="displayUser">Business Owner</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section class="page active" id="dashboard">
+
+            <div class="welcome">
+                <h2>Welcome to WISEBIZ!</h2>
+                <p>Your business journey starts here.
+                   Manage smarter. Grow stronger.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Sales</p>
+                    <h3>UGX 150,000</h3>
+                    <span>Today's sample data</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Expenses</p>
+                    <h3>UGX 20,000</h3>
+                    <span>Today's sample data</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Estimated Profit</p>
+                    <h3>UGX 40,000</h3>
+                    <span>Sample net profit</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Products</p>
+                    <h3>25</h3>
+                    <span>Sample stock count</span>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Quick Actions</h3>
+
+                    <div class="action-grid">
+                        <div class="action" onclick="goTo('sales')">
+                            <strong>＋ Record Sale</strong>
+                            <small>Enter a new transaction</small>
+                        </div>
+
+                        <div class="action" onclick="goTo('expenses')">
+                            <strong>＋ Add Expense</strong>
+                            <small>Record business spending</small>
+                        </div>
+
+                        <div class="action" onclick="goTo('inventory')">
+                            <strong>＋ Add Product</strong>
+                            <small>Manage your stock</small>
+                        </div>
+
+                        <div class="action" onclick="goTo('reports')">
+                            <strong>View Reports</strong>
+                            <small>Check your performance</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Recent Activity</h3>
+                    <div class="activity">
+                        <span>Sample product sale</span>
+                        <strong>UGX 50,000</strong>
+                    </div>
+                    <div class="activity">
+                        <span>Transport expense</span>
+                        <strong>UGX 10,000</strong>
+                    </div>
+                    <div class="activity">
+                        <span>Stock purchase</span>
+                        <strong>UGX 30,000</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SALES -->
+
+        <section class="page" id="sales">
+            <div class="form-panel">
+                <h3>Record a Sale</h3>
+                <label>Product name</label>
+                <input type="text" placeholder="Enter product name">
+
+                <label>Quantity</label>
+                <input type="number" min="1" placeholder="Enter quantity">
+
+                <label>Total amount (UGX)</label>
+                <input type="number" min="0" placeholder="Enter sale amount">
+
+                <button class="primary-btn" onclick="demoMessage('Sale recorded in interface demonstration.')">
+                    Record Sale
+                </button>
+                <p class="message" id="salesMessage"></p>
+            </div>
+        </section>
+
+        <!-- EXPENSES -->
+
+        <section class="page" id="expenses">
+            <div class="form-panel">
+                <h3>Record an Expense</h3>
+
+                <label>Expense description</label>
+                <input type="text" placeholder="e.g. Transport">
+
+                <label>Amount (UGX)</label>
+                <input type="number" min="0" placeholder="Enter amount">
+
+                <button class="primary-btn" onclick="demoMessage('Expense recorded in interface demonstration.')">
+                    Save Expense
+                </button>
+                <p class="message" id="expensesMessage"></p>
+            </div>
+        </section>
+
+        <!-- INVENTORY -->
+
+        <section class="page" id="inventory">
+            <div class="form-panel">
+                <h3>Add a Product</h3>
+
+                <label>Product name</label>
+                <input type="text" placeholder="e.g. Sugar">
+
+                <label>Quantity in stock</label>
+                <input type="number" min="0" placeholder="Enter quantity">
+
+                <label>Selling price (UGX)</label>
+                <input type="number" min="0" placeholder="Enter price">
+
+                <button class="primary-btn" onclick="demoMessage('Product added in interface demonstration.')">
+                    Add Product
+                </button>
+                <p class="message" id="inventoryMessage"></p>
+            </div>
+        </section>
+
+        <!-- REPORTS -->
+
+        <section class="page" id="reports">
+            <div class="panel">
+                <h3>Business Reports</h3>
+                <p>Monitor your sales, expenses and estimated profits.</p>
+                <br>
+                <p>Sales: UGX 150,000</p>
+                <p>Cost of goods sold: UGX 90,000</p>
+                <p>Other expenses: UGX 20,000</p>
+                <br>
+                <h3>Estimated Net Profit: UGX 40,000</h3>
+            </div>
+        </section>
+
+        <!-- BUSINESS TIPS -->
+
+        <section class="page" id="learning">
+            <div class="panel">
+                <h3>Business Learning Hub</h3>
+                <div class="activity">
+                    <strong>1. Keep business records</strong>
+                </div>
+                <p>Record every sale and expense to understand your business.</p>
+                <br>
+                <div class="activity">
+                    <strong>2. Separate business money</strong>
+                </div>
+                <p>Avoid mixing personal money with business funds.</p>
+                <br>
+                <div class="activity">
+                    <strong>3. Monitor your stock</strong>
+                </div>
+                <p>Check stock regularly to avoid unnecessary losses.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+
+// DEMONSTRATION LOGIN
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (username && password) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        document.getElementById("displayUser").textContent = username;
+    }
+});
+
+// PAGE NAVIGATION
+function showPage(page, element) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    if (element) element.classList.add("active");
+
+    const titles = {
+        dashboard: "Dashboard",
+        sales: "Sales Management",
+        expenses: "Expense Management",
+        inventory: "Inventory Management",
+        reports: "Business Reports",
+        learning: "Business Learning Hub"
+    };
+
+    document.getElementById("pageTitle").textContent = titles[page];
+
+    document.getElementById("sidebar").classList.remove("open");
+}
+
+function goTo(page) {
+    const link = [...document.querySelectorAll(".nav-link")]
+        .find(a => a.getAttribute("onclick")?.includes("'" + page + "'"));
+
+    showPage(page, link);
+}
+
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function logout() {
+    document.getElementById("app").style.display = "none";
+    document.getElementById("loginScreen").style.display = "flex";
+    document.getElementById("loginForm").reset();
+}
+
+function demoMessage(message) {
+    const page = document.querySelector(".page.active");
+    const output = page.querySelector(".message");
+
+    if (output) output.textContent = message +
+        " This is not yet saved to a database.";
+}
+
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>
