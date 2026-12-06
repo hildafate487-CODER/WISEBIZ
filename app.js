@@ -88,23 +88,9 @@ if (loginForm) {
     });
 }
 
-function showApplication() {
-    if (loginPage) loginPage.classList.add("hidden");
-    if (appPage) appPage.classList.remove("hidden");
+loginPage.classList.add("hidden");
+    if (appPage)
 
-    const username = sessionStorage.getItem("wisebiz_username");
-
-    const userDisplay = document.getElementById("loggedInUser");
-
-    if (userDisplay) {
-        userDisplay.textContent = username || "Business Owner";
-    }
-
-    updateDashboard();
-    displaySales();
-    displayExpenses();
-    displayInventory();
-}
 
 function logout() {
     sessionStorage.removeItem("wisebiz_logged_in");
