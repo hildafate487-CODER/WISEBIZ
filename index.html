@@ -3,26 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WISEBIZ Uganda - Plan, Track, Grow</title>
-<link rel="stylesheet" href="style.css">
+<title>WISEBIZ Uganda</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#dff5e6;padding-bottom:80px}
+.page{display:none;padding:12px;max-width:950px;margin:auto}
+.page.active{display:block}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:14px}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#0a6cff;color:#fff;font-weight:bold;cursor:pointer}
+button.light{background:#f8f9ff;color:#333;border:1px solid #ddd}
+#msg,#msg2{font-size:13px;color:green;margin-top:8px;min-height:18px}
+#page-login.active{background-size:cover;background-position:center;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.login-card{background:#fff;width:100%;max-width:950px;border-radius:18px;overflow:hidden;display:flex;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.login-left{flex:1.1;background:rgba(10,61,138,.88);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;min-height:420px}
+.login-right{flex:1;padding:24px;text-align:center}
+.logo{color:#0a3d8a;font-weight:900;font-size:26px}.logo span{color:#f5a623}.logo small{display:block;color:#666;font-size:11px;letter-spacing:3px}
+.avatar{width:52px;height:52px;background:#e8f0ff;border-radius:50%;margin:14px auto 6px;display:flex;align-items:center;justify-content:center;font-size:24px}
+#logoImg{width:76px;height:76px;object-fit:cover;border-radius:50%;display:none;margin:0 auto 8px;border:3px solid #fff}
+.badge{background:#fff;color:#0a3d8a;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold;display:inline-block}
+.or{margin:12px 0;color:#999;font-size:12px}
+.upload-btn{display:block;background:#f0f5ff;padding:11px;border-radius:10px;font-size:12px;cursor:pointer;margin-top:8px;font-weight:700;text-align:center}
+.upload-btn.yellow{background:#fff3d6}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.topbar button{width:auto;padding:8px 14px}
+.balance{background:linear-gradient(135deg,#0a3d8a,#0a6cff);color:#fff;border-radius:16px;padding:16px;margin-bottom:10px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px}
+.quick{display:flex;justify-content:space-between;text-align:center;font-size:12px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}.stat{background:#fff;padding:14px;border-radius:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;font-size:11px;text-align:center}
+@media(max-width:700px){.login-card{flex-direction:column}.login-left{min-height:180px}.stats{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="page-login" class="page active">
   <div class="login-card">
     <div class="login-left">
       <span class="badge" id="leftBadge">WISEBIZ Uganda</span>
       <h2 id="leftTitle">Plan • Track • Grow<br>Your Business, Smarter.</h2>
-      <p id="leftSlogan">Smart Business, A Better Tomorrow.<br>Together for a Smarter Business Community</p>
+      <p id="leftSlogan">Smart Business, A Better Tomorrow.</p>
     </div>
     <div class="login-right">
-      <img id="logoImg" alt="Logo">
+      <img id="logoImg">
       <div class="logo" id="logoText">WISEBIZ<span>📈</span><small>UGANDA</small></div>
       <div class="avatar">👤</div>
       <h3>Welcome Back!</h3>
-      <p class="muted">Login to your WISEBIZ account</p>
+      <p style="color:#777;font-size:12px;margin-bottom:12px">Login to your WISEBIZ account</p>
       <input id="user" placeholder="👤 Username">
       <input id="pass" type="password" placeholder="🔒 Password">
       <button onclick="login()">Login</button>
@@ -34,19 +61,18 @@
   </div>
 </div>
 
-<!-- HOME -->
 <div id="page-home" class="page">
   <div class="topbar"><b id="welcome">Business Owner</b><button onclick="logout()">Logout</button></div>
-  <div class="balance"><small>Total Balance • 3 Accounts</small><h1 id="totalBal">UGX 0</h1><span>▲ 12.5% this month</span></div>
+  <div class="balance"><small>Total Balance</small><h1 id="totalBal">UGX 0</h1></div>
   <div class="card"><h3>Quick Action</h3><div class="quick">
     <div onclick="quickAdd('income')">💰<br>Add Income</div>
     <div onclick="quickAdd('expense')">💸<br>Add Expense</div>
     <div onclick="showPage('accounts')">🏦<br>Accounts</div>
     <div onclick="showPage('admin')">📊<br>Admin</div>
   </div></div>
-  <div class="card"><h3>Cash Flow Overview</h3><canvas id="cashChart" height="140"></canvas>
-    <div class="row"><span>Inflow This Month</span><b class="green" id="inflow">UGX 0</b></div>
-    <div class="row"><span>Outflow This Month</span><b class="red" id="outflow">UGX 0</b></div>
+  <div class="card"><h3>Cash Flow</h3><canvas id="cashChart" height="140"></canvas>
+    <div class="row"><span>Inflow</span><b id="inflow">UGX 0</b></div>
+    <div class="row"><span>Outflow</span><b id="outflow">UGX 0</b></div>
   </div>
   <div class="card"><h3>Add Transaction</h3>
     <select id="type"><option value="income">Income / Sale</option><option value="expense">Expense</option></select>
@@ -55,69 +81,50 @@
     <button onclick="addTx()">Save Transaction</button><p id="msg2"></p>
   </div>
   <div class="card"><h3>Recent Transactions</h3><div id="txList"></div></div>
-  <div class="card"><h3>Insights</h3><p id="insightText" style="font-size:13px;color:#555"></p></div>
 </div>
 
-<!-- ACCOUNTS -->
 <div id="page-accounts" class="page">
   <div class="topbar"><b>Accounts</b><button onclick="showPage('home')">Back</button></div>
-  <div class="balance"><small>Accounts • 3 Accounts</small><h1 id="totalBal2">UGX 0</h1></div>
+  <div class="balance"><h1 id="totalBal2">UGX 0</h1></div>
   <div class="card"><h3>Your Accounts</h3>
-    <div class="row"><span>🏦 Business Transaction Account</span><b id="acc1">UGX 0</b></div>
-    <div class="row"><span>💳 Mobile Money - MTN</span><b id="acc2">UGX 0</b></div>
-    <div class="row"><span>💰 Cash in Hand</span><b id="acc3">UGX 0</b></div>
+    <div class="row"><span>🏦 Business Account</span><b id="acc1">UGX 0</b></div>
+    <div class="row"><span>💳 MTN MoMo</span><b id="acc2">UGX 0</b></div>
+    <div class="row"><span>💰 Cash</span><b id="acc3">UGX 0</b></div>
   </div>
 </div>
 
-<!-- ADMIN -->
 <div id="page-admin" class="page">
   <div class="topbar"><b>Admin Dashboard</b><button onclick="showPage('home')">Phone View</button></div>
   <div class="stats">
-    <div class="stat"><small>📁 Active Projects</small><h2 id="sProj">10</h2><span>▲ 2 this week</span></div>
-    <div class="stat"><small>👥 Active Clients</small><h2 id="sClients">18</h2><span>▲ 3 new</span></div>
-    <div class="stat"><small>🧾 Outstanding Invoice</small><h2 id="sInv">UGX 0</h2></div>
-    <div class="stat"><small>📈 Conversion Rate</small><h2>12.5%</h2></div>
+    <div class="stat"><small>Projects</small><h2 id="sProj">10</h2></div>
+    <div class="stat"><small>Clients</small><h2 id="sClients">18</h2></div>
+    <div class="stat"><small>Invoice</small><h2 id="sInv">UGX 0</h2></div>
+    <div class="stat"><small>Conversion</small><h2>12.5%</h2></div>
   </div>
-  <div class="card"><h3>Revenue Stream</h3><canvas id="revChart" height="130"></canvas></div>
+  <div class="card"><h3>Revenue</h3><canvas id="revChart" height="130"></canvas></div>
   <div class="card"><h3>Profit & Loss</h3>
-    <div class="row"><span>Total Income</span><b class="green" id="repIn">UGX 0</b></div>
-    <div class="row"><span>Total Expense</span><b class="red" id="repOut">UGX 0</b></div>
+    <div class="row"><span>Income</span><b id="repIn">UGX 0</b></div>
+    <div class="row"><span>Expense</span><b id="repOut">UGX 0</b></div>
     <div class="row"><span>Profit</span><b id="repProfit">UGX 0</b></div>
   </div>
-  <div class="card"><h3>Sales Overview</h3><div id="salesBody"></div></div>
-  <div class="card"><h3>Activity Feed</h3><div id="feed"></div></div>
 </div>
 
-<!-- SETTINGS -->
 <div id="page-settings" class="page">
-  <div class="topbar"><b>⚙️ Edit Login System</b><button onclick="showPage('login')">Back</button></div>
-  <div class="card"><h3>Edit WISEBIZ Branding</h3>
-    <input id="editBizName" placeholder="Business Name">
-    <input id="editSlogan" placeholder="Slogan">
-    <label style="font-size:12px">Main Colour</label>
-    <input id="editColor" type="color" value="#0a3d8a">
-    <button onclick="saveSettings()">Save Branding</button>
-  </div>
+  <div class="topbar"><b>⚙️ Settings</b><button onclick="showPage('login')">Back</button></div>
   <div class="card"><h3>🔐 Admin Only - Logo & Background</h3>
-    <p style="font-size:12px;color:#777">Only Admin can change logo. Enter Admin PIN to unlock. Default PIN is 1234.</p>
-    <input id="adminPin" type="password" placeholder="Enter Admin PIN">
-    <button onclick="unlockAdmin()">Unlock Admin</button>
-    <p id="adminMsg" style="font-size:12px;color:green"></p>
+    <input id="adminPin" type="password" placeholder="Admin PIN - default 1234">
+    <button onclick="unlockAdmin()">Unlock Admin</button><p id="adminMsg" style="font-size:12px;color:green"></p>
     <div id="adminLogoArea" style="display:none;margin-top:10px">
-      <img id="logoPreview" style="width:80px;height:80px;object-fit:cover;border-radius:50%;border:2px solid #0a6cff;display:block;margin:0 auto 8px">
+      <img id="logoPreview" style="width:80px;height:80px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 8px">
       <label class="upload-btn">🖼️ Choose New Logo<input type="file" accept="image/*" onchange="changeLogoAdmin(event)" hidden></label>
       <label class="upload-btn yellow">📸 Choose New Background<input type="file" accept="image/*" onchange="changeBg(event)" hidden></label>
-      <button onclick="removeLogo()" style="background:#e11;margin-top:8px">Remove Logo - Back to Text</button>
-      <button onclick="resetBg()" style="background:#777;margin-top:8px">Reset Background to Default</button>
-      <hr style="margin:12px 0">
-      <p style="font-size:12px">Change Admin PIN</p>
-      <input id="newPin" placeholder="New PIN e.g. 2026">
+      <button onclick="removeLogo()" style="background:#e11;margin-top:8px">Remove Logo</button>
+      <input id="newPin" placeholder="New PIN" style="margin-top:10px">
       <button onclick="changePinFromInput()">Change PIN</button>
     </div>
   </div>
-  <div class="card"><h3>Edit Users - Login System</h3><div id="userList"></div>
-    <input id="newUser" placeholder="New Username">
-    <input id="newPass" placeholder="New Password">
+  <div class="card"><h3>Edit Users</h3><div id="userList"></div>
+    <input id="newUser" placeholder="New Username"><input id="newPass" placeholder="New Password">
     <button onclick="addUserFromSettings()">Add / Update User</button>
   </div>
 </div>
@@ -129,6 +136,86 @@
   <div onclick="showPage('settings')">⚙️<br>Settings</div>
 </div>
 
-<script src="app.js"></script>
+<script>
+let txs = JSON.parse(localStorage.getItem('wisebiz_txs')||'[]');
+function getUsers(){ return JSON.parse(localStorage.getItem('wisebiz_users')||'[]'); }
+function fmt(n){ return 'UGX '+Number(n).toLocaleString(); }
+let ADMIN_PIN = localStorage.getItem('wisebiz_admin_pin')||'1234';
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  if(p!=='login' && p!=='settings') render();
+  if(p==='settings') renderUserList();
+  window.scrollTo(0,0);
+}
+function createAcc(){
+  let u=document.getElementById('user').value.trim(), p=document.getElementById('pass').value.trim();
+  let msg=document.getElementById('msg');
+  if(!u||!p){ msg.innerText='⚠️ Enter username and password first'; msg.style.color='red'; return; }
+  let users=getUsers();
+  if(users.find(x=>x.u===u)){ msg.innerText='Username exists, try Login'; return; }
+  users.push({u,p}); localStorage.setItem('wisebiz_users', JSON.stringify(users));
+  msg.style.color='green'; msg.innerText='✅ Account created for '+u+'! Now click Login';
+  alert('Account created! Now click Login');
+}
+function login(){
+  let u=document.getElementById('user').value.trim(), p=document.getElementById('pass').value.trim();
+  let msg=document.getElementById('msg');
+  if(!u||!p){ msg.innerText='⚠️ Enter username and password'; msg.style.color='red'; return; }
+  let users=getUsers();
+  if(users.find(x=>x.u===u && x.p===p)){
+    localStorage.setItem('wisebiz_current', u);
+    document.getElementById('welcome').innerText=u+' Business';
+    alert('Welcome '+u+'!');
+    showPage('home');
+  } else { msg.style.color='red'; msg.innerText='❌ Wrong login. Click Create an Account first'; }
+}
+function logout(){ localStorage.removeItem('wisebiz_current'); showPage('login'); }
+function forgot(){ alert('Create a new account with new password'); }
+function changeBg(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){ localStorage.setItem('wisebiz_bg',ev.target.result); applyBg(); alert('Background saved!'); }; r.readAsDataURL(f); }
+function unlockAdmin(){
+  let pin=document.getElementById('adminPin').value;
+  if(pin===ADMIN_PIN){ document.getElementById('adminLogoArea').style.display='block'; document.getElementById('adminMsg').innerText='Admin unlocked ✅'; let l=localStorage.getItem('wisebiz_logo'); if(l) document.getElementById('logoPreview').src=l; }
+  else document.getElementById('adminMsg').innerText='Wrong PIN. Default is 1234';
+}
+function changeLogoAdmin(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){ localStorage.setItem('wisebiz_logo',ev.target.result); document.getElementById('logoPreview').src=ev.target.result; applyBg(); alert('Logo updated! Go to Login to see it.'); }; r.readAsDataURL(f); }
+function removeLogo(){ localStorage.removeItem('wisebiz_logo'); document.getElementById('logoImg').style.display='none'; applyBg(); alert('Logo removed'); }
+function changePinFromInput(){ let np=document.getElementById('newPin').value.trim(); if(!np) return alert('Enter new PIN'); localStorage.setItem('wisebiz_admin_pin',np); ADMIN_PIN=np; alert('PIN changed to '+np); }
+function applyBg(){
+  let bg=localStorage.getItem('wisebiz_bg'); let logo=localStorage.getItem('wisebiz_logo');
+  let lp=document.getElementById('page-login'); if(bg) lp.style.backgroundImage=`url(${bg})`;
+  if(logo){ let img=document.getElementById('logoImg'); img.src=logo; img.style.display='block'; }
+  renderUserList();
+}
+function renderUserList(){ let el=document.getElementById('userList'); if(!el) return; let users=getUsers(); el.innerHTML=users.length?users.map((u,i)=>`<div class="row"><span>👤 ${u.u} — 🔒 ${u.p}</span><button style="width:auto;padding:6px 10px;background:#e11" onclick="deleteUser(${i})">Delete</button></div>`).join(''):'<small>No users yet</small>'; }
+function addUserFromSettings(){ let u=document.getElementById('newUser').value.trim(), p=document.getElementById('newPass').value.trim(); if(!u||!p) return alert('Enter username and password'); let users=getUsers(); let ex=users.find(x=>x.u===u); if(ex) ex.p=p; else users.push({u,p}); localStorage.setItem('wisebiz_users', JSON.stringify(users)); renderUserList(); alert('User saved!'); }
+function deleteUser(i){ let users=getUsers(); users.splice(i,1); localStorage.setItem('wisebiz_users', JSON.stringify(users)); renderUserList(); }
+function addTx(){ let type=document.getElementById('type').value, desc=document.getElementById('desc').value||'Transaction', amt=parseInt(document.getElementById('amt').value||0); if(!amt) return alert('Enter amount'); txs.push({type,desc,amt}); localStorage.setItem('wisebiz_txs', JSON.stringify(txs)); document.getElementById('msg2').innerText='Saved! ✅'; document.getElementById('desc').value=''; document.getElementById('amt').value=''; render(); }
+function quickAdd(t){ document.getElementById('type').value=t; }
+let c1,c2;
+function render(){
+  let inc=txs.filter(t=>t.type==='income').reduce((a,b)=>a+b.amt,0);
+  let exp=txs.filter(t=>t.type==='expense').reduce((a,b)=>a+b.amt,0);
+  let bal=inc-exp+500000;
+  document.getElementById('totalBal').innerText=fmt(bal);
+  document.getElementById('totalBal2').innerText=fmt(bal);
+  document.getElementById('inflow').innerText=fmt(inc);
+  document.getElementById('outflow').innerText=fmt(exp);
+  document.getElementById('repIn').innerText=fmt(inc);
+  document.getElementById('repOut').innerText=fmt(exp);
+  document.getElementById('repProfit').innerText=fmt(inc-exp);
+  document.getElementById('acc1').innerText=fmt(Math.round(bal*0.6));
+  document.getElementById('acc2').innerText=fmt(Math.round(bal*0.25));
+  document.getElementById('acc3').innerText=fmt(Math.round(bal*0.15));
+  document.getElementById('sInv').innerText=fmt(Math.round(inc*0.3));
+  document.getElementById('txList').innerHTML=txs.length?txs.slice().reverse().map(t=>`<div class="row"><span>${t.desc}</span><b>${t.type==='income'?'+':'-'} ${fmt(t.amt)}</b></div>`).join(''):'<small>No transactions yet</small>';
+  try{
+    if(c1) c1.destroy(); if(c2) c2.destroy();
+    c1=new Chart(document.getElementById('cashChart'),{type:'bar',data:{labels:['Income',[STRIPPED]
+    c2=new Chart(document.getElementById('revChart'),{type:'bar',data:{labels:['Mon',[STRIPPED]
+  }catch(e){}
+}
+applyBg();
+</script>
 </body>
 </html>
