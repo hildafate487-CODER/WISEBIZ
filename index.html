@@ -1,770 +1,134 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#153E75">
-
-    <title>WISEBIZ Uganda | Business Management</title>
-
-    <!-- CSS CONNECTION -->
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WISEBIZ Uganda - Plan, Track, Grow</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
 
-    <!-- =================================
-         LOGIN SCREEN
-    ================================== -->
-
-    <section class="login-screen" id="loginScreen">
-
-        <!-- Background customization -->
-        <div class="background-tools">
-
-            <label for="backgroundUpload" class="background-btn">
-                📷 Change Background
-            </label>
-
-            <input
-                type="file"
-                id="backgroundUpload"
-                accept="image/*"
-                hidden
-            >
-
-            <button
-                type="button"
-                id="resetBackground"
-                class="reset-bg-btn">
-                ↺ Reset
-            </button>
-
-        </div>
-
-
-        <!-- Brand introduction -->
-        <div class="login-brand">
-
-            <div class="brand-logo">
-                <span>↗</span> WISEBIZ
-            </div>
-
-            <h2>UGANDA</h2>
-
-            <p class="brand-tagline">
-                PLAN • TRACK • GROW
-            </p>
-
-            <div class="brand-message">
-                Smart Business.<br>
-                A Better Tomorrow.
-            </div>
-
-            <div class="brand-features">
-                <p>✓ Manage Your Business</p>
-                <p>✓ Track Sales & Expenses</p>
-                <p>✓ Monitor Your Inventory</p>
-                <p>✓ Grow Your Business</p>
-            </div>
-
-        </div>
-
-
-        <!-- Login card -->
-        <div class="login-card">
-
-            <div class="mobile-logo">
-                <h1>↗ WISEBIZ</h1>
-                <p>UGANDA • PLAN • TRACK • GROW</p>
-            </div>
-
-            <div class="login-avatar">
-                👤
-            </div>
-
-            <div class="login-heading">
-                <h2 id="formHeading">Welcome Back!</h2>
-
-                <p id="formDescription">
-                    Login to your WISEBIZ account
-                </p>
-            </div>
-
-
-            <!-- LOGIN FORM -->
-            <form id="loginForm">
-
-                <label for="username">Username</label>
-
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Enter your username"
-                    autocomplete="username"
-                    required
-                >
-
-                <label for="password">Password</label>
-
-                <div class="password-wrap">
-
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        id="togglePassword">
-                        Show
-                    </button>
-
-                </div>
-
-                <button type="submit" class="primary-btn">
-                    Sign In →
-                </button>
-
-                <p class="login-error" id="loginError"></p>
-
-                <div class="or-divider">
-                    OR
-                </div>
-
-                <button
-                    type="button"
-                    class="outline-btn"
-                    id="showRegister">
-                    + Create an Account
-                </button>
-
-                <button
-                    type="button"
-                    class="forgot-btn"
-                    id="forgotPassword">
-                    Forgot Password?
-                </button>
-
-            </form>
-
-
-            <!-- REGISTRATION FORM -->
-            <form id="registerForm" hidden>
-
-                <label for="newUsername">
-                    Choose Username
-                </label>
-
-                <input
-                    type="text"
-                    id="newUsername"
-                    placeholder="Create a username"
-                    required
-                >
-
-                <label for="newPassword">
-                    Create Password
-                </label>
-
-                <input
-                    type="password"
-                    id="newPassword"
-                    placeholder="At least 6 characters"
-                    minlength="6"
-                    required
-                >
-
-                <label for="confirmPassword">
-                    Confirm Password
-                </label>
-
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    placeholder="Repeat your password"
-                    required
-                >
-
-                <button type="submit" class="primary-btn">
-                    Create Account
-                </button>
-
-                <p class="login-error" id="registerError"></p>
-
-                <button
-                    type="button"
-                    class="forgot-btn"
-                    id="backToLogin">
-                    ← Back to Login
-                </button>
-
-            </form>
-
-
-            <div class="login-footer">
-                WISEBIZ Uganda | Business Management Platform
-                <br>
-                Empowering Small Businesses
-            </div>
-
-        </div>
-
-
-        <!-- Bottom message -->
-        <div class="login-bottom">
-            🤝 Together for a Smarter Business Community
-        </div>
-
-    </section>
-
-
-    <!-- =================================
-         MAIN APPLICATION
-    ================================== -->
-
-    <div class="app" id="app">
-
-
-        <!-- SIDEBAR NAVIGATION -->
-        <aside class="sidebar" id="sidebar">
-
-            <div class="sidebar-brand">
-                <div class="logo">↗ WISEBIZ</div>
-
-                <small>
-                    UGANDA BUSINESS ASSISTANT
-                </small>
-            </div>
-
-
-            <nav class="navigation">
-
-                <button
-                    class="nav-link active"
-                    data-page="dashboard">
-                    ▦ Dashboard
-                </button>
-
-                <button
-                    class="nav-link"
-                    data-page="sales">
-                    🛒 Sales
-                </button>
-
-                <button
-                    class="nav-link"
-                    data-page="expenses">
-                    💰 Expenses
-                </button>
-
-                <button
-                    class="nav-link"
-                    data-page="inventory">
-                    📦 Inventory
-                </button>
-
-                <button
-                    class="nav-link"
-                    data-page="reports">
-                    📊 Reports
-                </button>
-
-                <button
-                    class="nav-link"
-                    data-page="learning">
-                    📚 Business Tips
-                </button>
-
-            </nav>
-
-
-            <button class="nav-link logout" id="logoutBtn">
-                ↪ Sign Out
-            </button>
-
-        </aside>
-
-
-        <!-- MAIN CONTENT -->
-        <main class="main">
-
-
-            <!-- TOP BAR -->
-            <header class="topbar">
-
-                <div class="topbar-left">
-
-                    <button
-                        class="mobile-menu"
-                        id="mobileMenu">
-                        ☰
-                    </button>
-
-                    <h2 id="pageTitle">
-                        Dashboard
-                    </h2>
-
-                </div>
-
-                <div class="user">
-                    👤
-                    <span id="displayUser">
-                        Business Owner
-                    </span>
-                </div>
-
-            </header>
-
-
-            <!-- =================================
-                 DASHBOARD
-            ================================== -->
-
-            <section class="page active" id="dashboard">
-
-                <div class="welcome">
-
-                    <h2>Welcome to WISEBIZ!</h2>
-
-                    <p>
-                        Your business journey starts here.
-                        Manage smarter. Grow stronger.
-                    </p>
-
-                </div>
-
-
-                <!-- STATISTICS -->
-                <div class="stats">
-
-                    <div class="stat-card">
-                        <p>Total Sales</p>
-                        <h3 id="totalSales">UGX 0</h3>
-                        <span>Business revenue</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <p>Total Expenses</p>
-                        <h3 id="totalExpenses">UGX 0</h3>
-                        <span>Business spending</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <p>Estimated Profit</p>
-                        <h3 id="totalProfit">UGX 0</h3>
-                        <span>Sales minus expenses</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <p>Products</p>
-                        <h3 id="totalProducts">0</h3>
-                        <span>Products in inventory</span>
-                    </div>
-
-                </div>
-
-
-                <!-- DASHBOARD CONTENT -->
-                <div class="content-grid">
-
-                    <div class="panel">
-
-                        <h3>Quick Actions</h3>
-
-                        <div class="action-grid">
-
-                            <button
-                                class="action"
-                                data-goto="sales">
-
-                                <strong>＋ Record Sale</strong>
-
-                                <small>
-                                    Enter a new transaction
-                                </small>
-
-                            </button>
-
-
-                            <button
-                                class="action"
-                                data-goto="expenses">
-
-                                <strong>＋ Add Expense</strong>
-
-                                <small>
-                                    Record business spending
-                                </small>
-
-                            </button>
-
-
-                            <button
-                                class="action"
-                                data-goto="inventory">
-
-                                <strong>＋ Add Product</strong>
-
-                                <small>
-                                    Manage your stock
-                                </small>
-
-                            </button>
-
-
-                            <button
-                                class="action"
-                                data-goto="reports">
-
-                                <strong>View Reports</strong>
-
-                                <small>
-                                    Check your performance
-                                </small>
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="panel">
-
-                        <h3>Recent Activity</h3>
-
-                        <div id="recentActivity">
-
-                            <p class="empty-state">
-                                No business activities yet.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =================================
-                 SALES MANAGEMENT
-            ================================== -->
-
-            <section class="page" id="sales">
-
-                <div class="form-panel">
-
-                    <h3>Record a Sale</h3>
-
-                    <form id="salesForm">
-
-                        <label for="saleProduct">
-                            Product Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="saleProduct"
-                            placeholder="Enter product name"
-                            required
-                        >
-
-                        <label for="saleQuantity">
-                            Quantity
-                        </label>
-
-                        <input
-                            type="number"
-                            id="saleQuantity"
-                            min="1"
-                            placeholder="Enter quantity"
-                            required
-                        >
-
-                        <label for="saleAmount">
-                            Total Amount (UGX)
-                        </label>
-
-                        <input
-                            type="number"
-                            id="saleAmount"
-                            min="1"
-                            placeholder="Enter sale amount"
-                            required
-                        >
-
-                        <button type="submit" class="primary-btn">
-                            Record Sale
-                        </button>
-
-                        <p class="message" id="salesMessage"></p>
-
-                    </form>
-
-                </div>
-
-            </section>
-
-
-            <!-- =================================
-                 EXPENSE MANAGEMENT
-            ================================== -->
-
-            <section class="page" id="expenses">
-
-                <div class="form-panel">
-
-                    <h3>Record an Expense</h3>
-
-                    <form id="expenseForm">
-
-                        <label for="expenseDescription">
-                            Expense Description
-                        </label>
-
-                        <input
-                            type="text"
-                            id="expenseDescription"
-                            placeholder="e.g. Transport"
-                            required
-                        >
-
-                        <label for="expenseAmount">
-                            Amount (UGX)
-                        </label>
-
-                        <input
-                            type="number"
-                            id="expenseAmount"
-                            min="1"
-                            placeholder="Enter amount"
-                            required
-                        >
-
-                        <button type="submit" class="primary-btn">
-                            Save Expense
-                        </button>
-
-                        <p class="message" id="expensesMessage"></p>
-
-                    </form>
-
-                </div>
-
-            </section>
-
-
-            <!-- =================================
-                 INVENTORY MANAGEMENT
-            ================================== -->
-
-            <section class="page" id="inventory">
-
-                <div class="form-panel">
-
-                    <h3>Add a Product</h3>
-
-                    <form id="inventoryForm">
-
-                        <label for="productName">
-                            Product Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="productName"
-                            placeholder="e.g. Sugar"
-                            required
-                        >
-
-                        <label for="productQuantity">
-                            Quantity in Stock
-                        </label>
-
-                        <input
-                            type="number"
-                            id="productQuantity"
-                            min="0"
-                            placeholder="Enter quantity"
-                            required
-                        >
-
-                        <label for="productPrice">
-                            Selling Price (UGX)
-                        </label>
-
-                        <input
-                            type="number"
-                            id="productPrice"
-                            min="1"
-                            placeholder="Enter price"
-                            required
-                        >
-
-                        <button type="submit" class="primary-btn">
-                            Add Product
-                        </button>
-
-                        <p class="message" id="inventoryMessage"></p>
-
-                    </form>
-
-                </div>
-
-
-                <div class="panel inventory-list">
-
-                    <h3>Available Products</h3>
-
-                    <div id="productList">
-                        <p class="empty-state">
-                            No products added yet.
-                        </p>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =================================
-                 BUSINESS REPORTS
-            ================================== -->
-
-            <section class="page" id="reports">
-
-                <div class="panel">
-
-                    <h3>Business Reports</h3>
-
-                    <p>
-                        Monitor your business sales,
-                        expenses and estimated profits.
-                    </p>
-
-                    <div class="report-content">
-
-                        <div class="activity">
-                            <span>Total Sales</span>
-                            <strong id="reportSales">UGX 0</strong>
-                        </div>
-
-                        <div class="activity">
-                            <span>Total Expenses</span>
-                            <strong id="reportExpenses">UGX 0</strong>
-                        </div>
-
-                        <div class="activity">
-                            <span>Estimated Profit</span>
-                            <strong id="reportProfit">UGX 0</strong>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =================================
-                 BUSINESS LEARNING HUB
-            ================================== -->
-
-            <section class="page" id="learning">
-
-                <div class="panel">
-
-                    <h3>Business Learning Hub</h3>
-
-                    <p>
-                        Practical business knowledge
-                        to help you make better decisions.
-                    </p>
-
-
-                    <div class="learning-item">
-
-                        <h4>1. Keep Business Records</h4>
-
-                        <p>
-                            Record every sale and expense
-                            to understand your business.
-                        </p>
-
-                    </div>
-
-
-                    <div class="learning-item">
-
-                        <h4>2. Separate Business Money</h4>
-
-                        <p>
-                            Avoid mixing personal money
-                            with business funds.
-                        </p>
-
-                    </div>
-
-
-                    <div class="learning-item">
-
-                        <h4>3. Monitor Your Stock</h4>
-
-                        <p>
-                            Check your stock regularly
-                            to avoid unnecessary losses.
-                        </p>
-
-                    </div>
-
-
-                    <div class="learning-item">
-
-                        <h4>4. Understand Your Profit</h4>
-
-                        <p>
-                            Calculate your income and
-                            expenses to understand how
-                            your business is performing.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- FOOTER -->
-            <footer class="app-footer">
-
-                <p>
-                    WISEBIZ Uganda
-                    | Empowering Small Businesses
-                </p>
-
-                <small>
-                    Manage • Track • Grow
-                </small>
-
-            </footer>
-
-        </main>
-
+<!-- LOGIN -->
+<div id="page-login" class="page active">
+  <div class="login-card">
+    <div class="login-left">
+      <span class="badge" id="leftBadge">WISEBIZ Uganda</span>
+      <h2 id="leftTitle">Plan • Track • Grow<br>Your Business, Smarter.</h2>
+      <p id="leftSlogan">Smart Business, A Better Tomorrow.<br>Together for a Smarter Business Community</p>
     </div>
+    <div class="login-right">
+      <img id="logoImg" alt="Logo">
+      <div class="logo" id="logoText">WISEBIZ<span>📈</span><small>UGANDA</small></div>
+      <div class="avatar">👤</div>
+      <h3>Welcome Back!</h3>
+      <p class="muted">Login to your WISEBIZ account</p>
+      <input id="user" placeholder="👤 Username">
+      <input id="pass" type="password" placeholder="🔒 Password">
+      <button onclick="login()">Login</button>
+      <div class="or">OR</div>
+      <button class="light" onclick="createAcc()">Create an Account</button><br><br>
+      <a href="#" onclick="forgot()">Forgot Password?</a>
+      <p id="msg"></p>
+    </div>
+  </div>
+</div>
 
+<!-- HOME -->
+<div id="page-home" class="page">
+  <div class="topbar"><b id="welcome">Business Owner</b><button onclick="logout()">Logout</button></div>
+  <div class="balance"><small>Total Balance • 3 Accounts</small><h1 id="totalBal">UGX 0</h1><span>▲ 12.5% this month</span></div>
+  <div class="card"><h3>Quick Action</h3><div class="quick">
+    <div onclick="quickAdd('income')">💰<br>Add Income</div>
+    <div onclick="quickAdd('expense')">💸<br>Add Expense</div>
+    <div onclick="showPage('accounts')">🏦<br>Accounts</div>
+    <div onclick="showPage('admin')">📊<br>Admin</div>
+  </div></div>
+  <div class="card"><h3>Cash Flow Overview</h3><canvas id="cashChart" height="140"></canvas>
+    <div class="row"><span>Inflow This Month</span><b class="green" id="inflow">UGX 0</b></div>
+    <div class="row"><span>Outflow This Month</span><b class="red" id="outflow">UGX 0</b></div>
+  </div>
+  <div class="card"><h3>Add Transaction</h3>
+    <select id="type"><option value="income">Income / Sale</option><option value="expense">Expense</option></select>
+    <input id="desc" placeholder="e.g. Sold 10 bags, Rent">
+    <input id="amt" type="number" placeholder="Amount UGX">
+    <button onclick="addTx()">Save Transaction</button><p id="msg2"></p>
+  </div>
+  <div class="card"><h3>Recent Transactions</h3><div id="txList"></div></div>
+  <div class="card"><h3>Insights</h3><p id="insightText" style="font-size:13px;color:#555"></p></div>
+</div>
 
-    <!-- JAVASCRIPT CONNECTION -->
-    <script src="app.js"></script>
+<!-- ACCOUNTS -->
+<div id="page-accounts" class="page">
+  <div class="topbar"><b>Accounts</b><button onclick="showPage('home')">Back</button></div>
+  <div class="balance"><small>Accounts • 3 Accounts</small><h1 id="totalBal2">UGX 0</h1></div>
+  <div class="card"><h3>Your Accounts</h3>
+    <div class="row"><span>🏦 Business Transaction Account</span><b id="acc1">UGX 0</b></div>
+    <div class="row"><span>💳 Mobile Money - MTN</span><b id="acc2">UGX 0</b></div>
+    <div class="row"><span>💰 Cash in Hand</span><b id="acc3">UGX 0</b></div>
+  </div>
+</div>
 
+<!-- ADMIN -->
+<div id="page-admin" class="page">
+  <div class="topbar"><b>Admin Dashboard</b><button onclick="showPage('home')">Phone View</button></div>
+  <div class="stats">
+    <div class="stat"><small>📁 Active Projects</small><h2 id="sProj">10</h2><span>▲ 2 this week</span></div>
+    <div class="stat"><small>👥 Active Clients</small><h2 id="sClients">18</h2><span>▲ 3 new</span></div>
+    <div class="stat"><small>🧾 Outstanding Invoice</small><h2 id="sInv">UGX 0</h2></div>
+    <div class="stat"><small>📈 Conversion Rate</small><h2>12.5%</h2></div>
+  </div>
+  <div class="card"><h3>Revenue Stream</h3><canvas id="revChart" height="130"></canvas></div>
+  <div class="card"><h3>Profit & Loss</h3>
+    <div class="row"><span>Total Income</span><b class="green" id="repIn">UGX 0</b></div>
+    <div class="row"><span>Total Expense</span><b class="red" id="repOut">UGX 0</b></div>
+    <div class="row"><span>Profit</span><b id="repProfit">UGX 0</b></div>
+  </div>
+  <div class="card"><h3>Sales Overview</h3><div id="salesBody"></div></div>
+  <div class="card"><h3>Activity Feed</h3><div id="feed"></div></div>
+</div>
+
+<!-- SETTINGS -->
+<div id="page-settings" class="page">
+  <div class="topbar"><b>⚙️ Edit Login System</b><button onclick="showPage('login')">Back</button></div>
+  <div class="card"><h3>Edit WISEBIZ Branding</h3>
+    <input id="editBizName" placeholder="Business Name">
+    <input id="editSlogan" placeholder="Slogan">
+    <label style="font-size:12px">Main Colour</label>
+    <input id="editColor" type="color" value="#0a3d8a">
+    <button onclick="saveSettings()">Save Branding</button>
+  </div>
+  <div class="card"><h3>🔐 Admin Only - Logo & Background</h3>
+    <p style="font-size:12px;color:#777">Only Admin can change logo. Enter Admin PIN to unlock. Default PIN is 1234.</p>
+    <input id="adminPin" type="password" placeholder="Enter Admin PIN">
+    <button onclick="unlockAdmin()">Unlock Admin</button>
+    <p id="adminMsg" style="font-size:12px;color:green"></p>
+    <div id="adminLogoArea" style="display:none;margin-top:10px">
+      <img id="logoPreview" style="width:80px;height:80px;object-fit:cover;border-radius:50%;border:2px solid #0a6cff;display:block;margin:0 auto 8px">
+      <label class="upload-btn">🖼️ Choose New Logo<input type="file" accept="image/*" onchange="changeLogoAdmin(event)" hidden></label>
+      <label class="upload-btn yellow">📸 Choose New Background<input type="file" accept="image/*" onchange="changeBg(event)" hidden></label>
+      <button onclick="removeLogo()" style="background:#e11;margin-top:8px">Remove Logo - Back to Text</button>
+      <button onclick="resetBg()" style="background:#777;margin-top:8px">Reset Background to Default</button>
+      <hr style="margin:12px 0">
+      <p style="font-size:12px">Change Admin PIN</p>
+      <input id="newPin" placeholder="New PIN e.g. 2026">
+      <button onclick="changePinFromInput()">Change PIN</button>
+    </div>
+  </div>
+  <div class="card"><h3>Edit Users - Login System</h3><div id="userList"></div>
+    <input id="newUser" placeholder="New Username">
+    <input id="newPass" placeholder="New Password">
+    <button onclick="addUserFromSettings()">Add / Update User</button>
+  </div>
+</div>
+
+<div class="nav">
+  <div onclick="showPage('home')">🏠<br>Home</div>
+  <div onclick="showPage('accounts')">🏦<br>Accounts</div>
+  <div onclick="showPage('admin')">📊<br>Admin</div>
+  <div onclick="showPage('settings')">⚙️<br>Settings</div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
