@@ -6,7 +6,7 @@
    BUSINESS MANAGEMENT APPLICATION
 ================================= */
 
-// Local storage
+// LOCAL STORAGE
 const STORAGE_KEY = "wisebiz_uganda_data_v1";
 
 let businessData = {
@@ -15,7 +15,7 @@ let businessData = {
     inventory: []
 };
 
-// Load saved business records
+// LOAD SAVED DATA
 function loadData() {
     try {
         const savedData = localStorage.getItem(STORAGE_KEY);
@@ -34,7 +34,7 @@ function loadData() {
     }
 }
 
-// Save business records
+// SAVE DATA
 function saveData() {
     try {
         localStorage.setItem(
@@ -47,12 +47,12 @@ function saveData() {
     }
 }
 
-// Format Ugandan currency
+// FORMAT UGANDAN CURRENCY
 function formatCurrency(amount) {
     return "UGX " + Number(amount || 0).toLocaleString("en-UG");
 }
 
-// Get today's date
+// TODAY'S DATE
 function getToday() {
     return new Date().toLocaleDateString("en-UG");
 }
@@ -67,6 +67,30 @@ const loginPage = document.getElementById("loginPage");
 const appPage = document.getElementById("appPage");
 const loginMessage = document.getElementById("loginMessage");
 
+// SHOW MAIN APPLICATION
+function showApplication() {
+    if (loginPage) {
+        loginPage.classList.add("hidden");
+    }
+
+    if (appPage) {
+        appPage.classList.remove("hidden");
+    }
+
+    const loggedInUser = document.getElementById("loggedInUser");
+
+    if (loggedInUser) {
+        loggedInUser.textContent =
+            sessionStorage.getItem("wisebiz_username") || "User";
+    }
+
+    displaySales();
+    displayExpenses();
+    displayInventory();
+    updateDashboard();
+}
+
+// LOGIN
 if (loginForm) {
     loginForm.addEventListener("submit", function(event) {
         event.preventDefault();
@@ -75,32 +99,45 @@ if (loginForm) {
         const password = document.getElementById("password").value;
 
         if (!username || !password) {
-            loginMessage.textContent = "Please enter your username and password.";
+            if (loginMessage) {
+                loginMessage.textContent =
+                    "Please enter your username and password.";
+            }
             return;
         }
 
-        // Prototype demonstration only.
-        // This does NOT provide secure authentication.
+        // DEMO LOGIN ONLY - NOT SECURE AUTHENTICATION
         sessionStorage.setItem("wisebiz_logged_in", "true");
         sessionStorage.setItem("wisebiz_username", username);
+
+        if (loginMessage) {
+            loginMessage.textContent = "";
+        }
 
         showApplication();
     });
 }
 
-loginPage.classList.add("hidden");
-    if (appPage)
-
-
+// LOGOUT
 function logout() {
     sessionStorage.removeItem("wisebiz_logged_in");
     sessionStorage.removeItem("wisebiz_username");
 
-    if (appPage) appPage.classList.add("hidden");
-    if (loginPage) loginPage.classList.remove("hidden");
+    if (appPage) {
+        appPage.classList.add("hidden");
+    }
 
-    if (loginForm) loginForm.reset();
-    if (loginMessage) loginMessage.textContent = "";
+    if (loginPage) {
+        loginPage.classList.remove("hidden");
+    }
+
+    if (loginForm) {
+        loginForm.reset();
+    }
+
+    if (loginMessage) {
+        loginMessage.textContent = "";
+    }
 }
 
 const logoutButton = document.getElementById("logoutButton");
@@ -109,7 +146,7 @@ if (logoutButton) {
     logoutButton.addEventListener("click", logout);
 }
 
-// Restore login during the current browser session
+// RESTORE CURRENT SESSION
 if (sessionStorage.getItem("wisebiz_logged_in") === "true") {
     showApplication();
 }
@@ -140,8 +177,10 @@ if (backgroundImageInput) {
         const reader = new FileReader();
 
         reader.onload = function() {
-            loginPage.style.backgroundImage =
-                "url('" + reader.result + "')";
+            if (loginPage) {
+                loginPage.style.backgroundImage =
+                    "url('" + reader.result + "')";
+            }
         };
 
         reader.readAsDataURL(file);
@@ -157,6 +196,7 @@ const navigationButtons = document.querySelectorAll(".nav-link");
 
 navigationButtons.forEach(function(button) {
     button.addEventListener("click", function() {
+
         const pageName = button.dataset.page;
 
         document.querySelectorAll(".content-section").forEach(function(section) {
@@ -176,8 +216,7 @@ navigationButtons.forEach(function(button) {
             const pageTitle = document.getElementById("pageTitle");
 
             if (pageTitle) {
-                pageTitle.textContent =
-                    button.textContent.trim();
+                pageTitle.textContent = button.textContent.trim();
             }
         }
     });
@@ -199,13 +238,10 @@ if (inventoryForm) {
         const cost = Number(document.getElementById("productCost").value);
         const price = Number(document.getElementById("productPrice").value);
 
-        if (!name || quantity < 0 || cost < 0 || price < 0) {
+        if (!name || !Number.isInteger(quantity) || quantity < 0 ||
+            !Number.isFinite(cost) || cost < 0 ||
+            !Number.isFinite(price) || price < 0) {
             alert("Please enter valid product details.");
-            return;
-        }
-
-        if (!Number.isInteger(quantity)) {
-            alert("Stock quantity must be a whole number.");
             return;
         }
 
@@ -237,6 +273,7 @@ if (inventoryForm) {
     });
 }
 
+// DISPLAY INVENTORY
 function displayInventory() {
     const table = document.getElementById("inventoryTable");
 
@@ -279,7 +316,8 @@ if (salesForm) {
         const quantity = Number(document.getElementById("saleQuantity").value);
         const amount = Number(document.getElementById("saleAmount").value);
 
-        if (!name || !Number.isInteger(quantity) || quantity <= 0 || !Number.isFinite(amount) || amount <= 0) {
+        if (!name || !Number.isInteger(quantity) || quantity <= 0 ||
+            !Number.isFinite(amount) || amount <= 0) {
             alert("Please enter valid sales information.");
             return;
         }
@@ -301,14 +339,14 @@ if (salesForm) {
         const unitSellingPrice = amount / quantity;
 
         if (unitSellingPrice < product.cost) {
-            alert("The sale price is below the recorded product cost. Check the amount.");
+            alert("The sale price is below the recorded product cost.");
             return;
         }
 
-        // Reduce inventory
+        // REDUCE STOCK
         product.quantity -= quantity;
 
-        // Save sale
+        // RECORD SALE
         businessData.sales.push({
             id: Date.now(),
             product: name,
@@ -330,6 +368,7 @@ if (salesForm) {
     });
 }
 
+// DISPLAY SALES
 function displaySales() {
     const table = document.getElementById("salesTable");
 
@@ -393,6 +432,7 @@ if (expenseForm) {
     });
 }
 
+// DISPLAY EXPENSES
 function displayExpenses() {
     const table = document.getElementById("expensesTable");
 
@@ -427,15 +467,15 @@ function displayExpenses() {
 function updateDashboard() {
 
     const totalSales = businessData.sales.reduce(function(total, sale) {
-        return total + sale.amount;
+        return total + Number(sale.amount || 0);
     }, 0);
 
     const totalExpenses = businessData.expenses.reduce(function(total, expense) {
-        return total + expense.amount;
+        return total + Number(expense.amount || 0);
     }, 0);
 
     const costOfGoods = businessData.sales.reduce(function(total, sale) {
-        return total + sale.costOfGoods;
+        return total + Number(sale.costOfGoods || 0);
     }, 0);
 
     const estimatedProfit = totalSales - costOfGoods - totalExpenses;
@@ -447,23 +487,37 @@ function updateDashboard() {
     const profitDisplay = document.getElementById("estimatedProfit");
     const productsDisplay = document.getElementById("totalProducts");
 
-    if (salesDisplay) salesDisplay.textContent = formatCurrency(totalSales);
+    if (salesDisplay) {
+        salesDisplay.textContent = formatCurrency(totalSales);
+    }
 
-    if (expensesDisplay) expensesDisplay.textContent = formatCurrency(totalExpenses);
+    if (expensesDisplay) {
+        expensesDisplay.textContent = formatCurrency(totalExpenses);
+    }
 
-    if (profitDisplay) profitDisplay.textContent = formatCurrency(estimatedProfit);
+    if (profitDisplay) {
+        profitDisplay.textContent = formatCurrency(estimatedProfit);
+    }
 
-    if (productsDisplay) productsDisplay.textContent = totalProducts;
+    if (productsDisplay) {
+        productsDisplay.textContent = totalProducts;
+    }
 
     const reportSales = document.getElementById("reportSales");
     const reportExpenses = document.getElementById("reportExpenses");
     const reportProfit = document.getElementById("reportProfit");
 
-    if (reportSales) reportSales.textContent = formatCurrency(totalSales);
+    if (reportSales) {
+        reportSales.textContent = formatCurrency(totalSales);
+    }
 
-    if (reportExpenses) reportExpenses.textContent = formatCurrency(totalExpenses);
+    if (reportExpenses) {
+        reportExpenses.textContent = formatCurrency(totalExpenses);
+    }
 
-    if (reportProfit) reportProfit.textContent = formatCurrency(estimatedProfit);
+    if (reportProfit) {
+        reportProfit.textContent = formatCurrency(estimatedProfit);
+    }
 }
 
 
@@ -478,4 +532,30 @@ displayExpenses();
 displayInventory();
 updateDashboard();
 
-console.log("WISEBIZ Uganda application initialized successfully.");
+console.log("WISEBIZ Uganda initialized successfully.");
+
+
+/* =================================
+   OFFLINE SUPPORT
+================================= */
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register("./service-worker.js")
+
+            .then(function(registration) {
+                console.log(
+                    "WISEBIZ offline support activated:",
+                    registration.scope
+                );
+            })
+
+            .catch(function(error) {
+                console.error(
+                    "Offline registration failed:",
+                    error
+                );
+            });
+    });
+}
