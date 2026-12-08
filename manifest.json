@@ -8,17 +8,16 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F4F7FC",
-  "theme_color": "#153E75",
-  "icons": [
-    {
-      "src": "assets/wisebiz-icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "assets/wisebiz-icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
-}
+  "theme_color": "#153E75",}
+"icons": [
+  {
+    "src": "./wisebiz-icon-192.png",
+    "sizes": "192x192",
+    "type": "image/png"
+  },
+  {
+    "src": "./wisebiz-icon-512.png",
+    "sizes": "512x512",
+    "type": "image/png"
+  }
+]
